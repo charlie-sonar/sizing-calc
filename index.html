@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sizer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+
+:root{--bg:#04060a;--a:#6cc3ff;--a2:#3d7bff;--t:#9aa6b2;--h:#eef3f7;--d:#5d6a77;--w:#f2b866;--card:rgba(13,18,24,.84);--in:rgba(255,255,255,.035);--ln:rgba(255,255,255,.07)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font:13px/1.5 Inter,-apple-system,"SF Pro Text",system-ui,sans-serif;color:var(--t);font-variant-numeric:tabular-nums;
+ display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden;
+ background:#000}
+.app{position:relative;width:min(1280px,100%);height:min(880px,100%);border-radius:36px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400' fill='none' stroke='%239aa2aa' stroke-opacity='.5' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 30h80l1616h70M200 0v70l16 16v40h120'/%3E%3Cpath d='M0 38h76l1616h70M208 0v66l16 16v40h120'/%3E%3Cpath d='M0 46h72l1616h70M216 0v62l16 16v40h120'/%3E%3Cpath d='M0 54h68l1616h70M224 0v58l16 16v40h120'/%3E%3Cpath d='M36 400v-80l22-22h100M400 250h-60l-20-20h-70'/%3E%3Cpath d='M44 400v-77l22-22h100M400 258h-60l-20-20h-70'/%3E%3Cpath d='M52 400v-74l22-22h100M400 266h-60l-20-20h-70'/%3E%3Crect x='40' y='130' width='64' height='64' rx='3' stroke-opacity='.5'/%3E%3Ccircle cx='47' cy='137' r='2'/%3E%3Cpath d='M48 130v-7M48 194v7M40 138h-7M104 138h7M56 130v-7M56 194v7M40 146h-7M104 146h7M64 130v-7M64 194v7M40 154h-7M104 154h7M72 130v-7M72 194v7M40 162h-7M104 162h7M80 130v-7M80 194v7M40 170h-7M104 170h7M88 130v-7M88 194v7M40 178h-7M104 178h7M96 130v-7M96 194v7M40 186h-7M104 186h7' stroke-opacity='.4'/%3E%3Crect x='250' y='130' width='50' height='50' rx='3' stroke-opacity='.5'/%3E%3Ccircle cx='257' cy='137' r='2'/%3E%3Cpath d='M258 130v-7M258 180v7M250 138h-7M300 138h7M266 130v-7M266 180v7M250 146h-7M300 146h7M274 130v-7M274 180v7M250 154h-7M300 154h7M282 130v-7M282 180v7M250 162h-7M300 162h7M290 130v-7M290 180v7M250 170h-7M300 170h7' stroke-opacity='.4'/%3E%3Crect x='252' y='282' width='61' height='61' rx='4' stroke-opacity='.45'/%3E%3Ccircle cx='260' cy='290' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='260' cy='299' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='260' cy='308' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='260' cy='317' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='260' cy='326' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='260' cy='335' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='269' cy='290' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='269' cy='299' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='269' cy='308' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='269' cy='317' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='269' cy='326' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='269' cy='335' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='278' cy='290' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='278' cy='299' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='278' cy='308' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='278' cy='317' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='278' cy='326' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='278' cy='335' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='287' cy='290' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='287' cy='299' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='287' cy='308' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='287' cy='317' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='287' cy='326' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='287' cy='335' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='296' cy='290' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='296' cy='299' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='296' cy='308' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='296' cy='317' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='296' cy='326' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='296' cy='335' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='305' cy='290' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='305' cy='299' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='305' cy='308' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='305' cy='317' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='305' cy='326' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='305' cy='335' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Crect x='52' y='272' width='43' height='43' rx='4' stroke-opacity='.45'/%3E%3Ccircle cx='60' cy='280' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='60' cy='289' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='60' cy='298' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='60' cy='307' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='69' cy='280' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='69' cy='289' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='69' cy='298' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='69' cy='307' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='78' cy='280' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='78' cy='289' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='78' cy='298' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='78' cy='307' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='87' cy='280' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='87' cy='289' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='87' cy='298' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='87' cy='307' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Crect x='130' y='40' width='14' height='6' rx='1.5' stroke-opacity='.45'/%3E%3Crect x='150' y='40' width='14' height='6' rx='1.5' stroke-opacity='.45'/%3E%3Crect x='340' y='40' width='6' height='14' rx='1.5' stroke-opacity='.45'/%3E%3Crect x='340' y='64' width='6' height='14' rx='1.5' stroke-opacity='.45'/%3E%3Crect x='120' y='210' width='14' height='6' rx='1.5' stroke-opacity='.45'/%3E%3Crect x='120' y='224' width='14' height='6' rx='1.5' stroke-opacity='.45'/%3E%3Crect x='320' y='210' width='6' height='14' rx='1.5' stroke-opacity='.45'/%3E%3Crect x='180' y='330' width='14' height='6' rx='1.5' stroke-opacity='.45'/%3E%3Crect x='200' y='330' width='14' height='6' rx='1.5' stroke-opacity='.45'/%3E%3Crect x='370' y='330' width='6' height='14' rx='1.5' stroke-opacity='.45'/%3E%3Ccircle cx='180' cy='110' r='5'/%3E%3Ccircle cx='180' cy='110' r='2' stroke-opacity='.5'/%3E%3Ccircle cx='196' cy='110' r='5'/%3E%3Ccircle cx='196' cy='110' r='2' stroke-opacity='.5'/%3E%3Ccircle cx='214' cy='110' r='5'/%3E%3Ccircle cx='214' cy='110' r='2' stroke-opacity='.5'/%3E%3Ccircle cx='330' cy='120' r='5'/%3E%3Ccircle cx='330' cy='120' r='2' stroke-opacity='.5'/%3E%3Ccircle cx='30' cy='230' r='5'/%3E%3Ccircle cx='30' cy='230' r='2' stroke-opacity='.5'/%3E%3Ccircle cx='30' cy='250' r='5'/%3E%3Ccircle cx='30' cy='250' r='2' stroke-opacity='.5'/%3E%3Ccircle cx='220' cy='215' r='5'/%3E%3Ccircle cx='220' cy='215' r='2' stroke-opacity='.5'/%3E%3Ccircle cx='96' cy='46' r='3'/%3E%3Ccircle cx='96' cy='46' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='216' cy='86' r='3'/%3E%3Ccircle cx='216' cy='86' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='150' cy='200' r='3'/%3E%3Ccircle cx='150' cy='200' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='310' cy='260' r='3'/%3E%3Ccircle cx='310' cy='260' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='30' cy='330' r='3'/%3E%3Ccircle cx='30' cy='330' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='380' cy='200' r='3'/%3E%3Ccircle cx='380' cy='200' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='240' cy='60' r='3'/%3E%3Ccircle cx='240' cy='60' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='90' cy='370' r='3'/%3E%3Ccircle cx='90' cy='370' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='190' cy='300' r='3'/%3E%3Ccircle cx='190' cy='300' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='350' cy='170' r='3'/%3E%3Ccircle cx='350' cy='170' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='20' cy='100' r='3'/%3E%3Ccircle cx='20' cy='100' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='275' cy='355' r='3'/%3E%3Ccircle cx='275' cy='355' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Crect x='300' y='350' width='46' height='16' rx='2' stroke-opacity='.5'/%3E%3Crect x='305' y='354' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='313' y='354' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='321' y='354' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='329' y='354' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='337' y='354' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='20' y='160' width='30' height='16' rx='2' stroke-opacity='.5'/%3E%3Crect x='25' y='164' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='33' y='164' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='41' y='164' width='4' height='8' stroke-opacity='.4'/%3E%3Cpath d='M300 70h60M300 78h60M300 86h40' stroke-opacity='.2'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' fill='none' stroke='%239aa2aa' stroke-opacity='.5' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 420h140l-20-20h120M450 600v-140l-18-18h-140'/%3E%3Cpath d='M0 427h137l-20-20h120M457 600v-140l-18-18h-140'/%3E%3Cpath d='M0 434h134l-20-20h120M464 600v-140l-18-18h-140'/%3E%3Cpath d='M0 441h131l-20-20h120M471 600v-140l-18-18h-140'/%3E%3Cpath d='M0 448h128l-20-20h120M478 600v-140l-18-18h-140'/%3E%3Cpath d='M0 455h125l-20-20h120M485 600v-140l-18-18h-140'/%3E%3Crect x='330' y='60' width='130' height='130' rx='6' stroke-opacity='.45'/%3E%3Crect x='346' y='76' width='98' height='98' rx='4' stroke-opacity='.3'/%3E%3Crect x='352' y='84' width='86' height='86' rx='4' stroke-opacity='.45'/%3E%3Ccircle cx='360' cy='92' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='360' cy='102' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='360' cy='112' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='360' cy='122' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='360' cy='132' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='360' cy='142' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='360' cy='152' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='360' cy='162' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='370' cy='92' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='370' cy='102' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='370' cy='112' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='370' cy='122' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='370' cy='132' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='370' cy='142' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='370' cy='152' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='370' cy='162' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='380' cy='92' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='380' cy='102' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='380' cy='112' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='380' cy='122' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='380' cy='132' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='380' cy='142' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='380' cy='152' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='380' cy='162' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='390' cy='92' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='390' cy='102' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='390' cy='112' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='390' cy='122' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='390' cy='132' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='390' cy='142' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='390' cy='152' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='390' cy='162' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='400' cy='92' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='400' cy='102' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='400' cy='112' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='400' cy='122' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='400' cy='132' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='400' cy='142' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='400' cy='152' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='400' cy='162' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='410' cy='92' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='410' cy='102' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='410' cy='112' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='410' cy='122' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='410' cy='132' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='410' cy='142' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='410' cy='152' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='410' cy='162' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='420' cy='92' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='420' cy='102' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='420' cy='112' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='420' cy='122' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='420' cy='132' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='420' cy='142' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='420' cy='152' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='420' cy='162' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='430' cy='92' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='430' cy='102' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='430' cy='112' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='430' cy='122' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='430' cy='132' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='430' cy='142' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='430' cy='152' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Ccircle cx='430' cy='162' r='1.4' fill='%239aa2aa' fill-opacity='.35' stroke='none'/%3E%3Crect x='60' y='70' width='110' height='70' rx='3' stroke-opacity='.5'/%3E%3Ccircle cx='67' cy='77' r='2'/%3E%3Cpath d='M68 70v-7M68 140v7M60 78h-7M170 78h7M76 70v-7M76 140v7M60 86h-7M170 86h7M84 70v-7M84 140v7M60 94h-7M170 94h7M92 70v-7M92 140v7M60 102h-7M170 102h7M100 70v-7M100 140v7M60 110h-7M170 110h7M108 70v-7M108 140v7M60 118h-7M170 118h7M116 70v-7M116 140v7M60 126h-7M170 126h7M124 70v-7M124 140v7M60 134h-7M170 134h7M132 70v-7M132 140v7M140 70v-7M140 140v7M148 70v-7M148 140v7M156 70v-7M156 140v7M164 70v-7M164 140v7' stroke-opacity='.4'/%3E%3Crect x='80' y='250' width='40' height='90' rx='3' stroke-opacity='.5'/%3E%3Ccircle cx='87' cy='257' r='2'/%3E%3Cpath d='M88 250v-7M88 340v7M80 258h-7M120 258h7M96 250v-7M96 340v7M80 266h-7M120 266h7M104 250v-7M104 340v7M80 274h-7M120 274h7M112 250v-7M112 340v7M80 282h-7M120 282h7M80 290h-7M120 290h7M80 298h-7M120 298h7M80 306h-7M120 306h7M80 314h-7M120 314h7M80 322h-7M120 322h7' stroke-opacity='.4'/%3E%3Crect x='200' y='250' width='90' height='40' rx='3' stroke-opacity='.5'/%3E%3Ccircle cx='207' cy='257' r='2'/%3E%3Cpath d='M208 250v-7M208 290v7M200 258h-7M290 258h7M216 250v-7M216 290v7M200 266h-7M290 266h7M224 250v-7M224 290v7M200 274h-7M290 274h7M232 250v-7M232 290v7M200 282h-7M290 282h7M240 250v-7M240 290v7M248 250v-7M248 290v7M256 250v-7M256 290v7M264 250v-7M264 290v7M272 250v-7M272 290v7M280 250v-7M280 290v7' stroke-opacity='.4'/%3E%3Ccircle cx='500' cy='300' r='5'/%3E%3Ccircle cx='500' cy='300' r='2' stroke-opacity='.5'/%3E%3Crect x='496' y='330' width='6' height='14' rx='1.5' stroke-opacity='.45'/%3E%3Ccircle cx='512' cy='300' r='5'/%3E%3Ccircle cx='512' cy='300' r='2' stroke-opacity='.5'/%3E%3Crect x='508' y='330' width='6' height='14' rx='1.5' stroke-opacity='.45'/%3E%3Ccircle cx='524' cy='300' r='5'/%3E%3Ccircle cx='524' cy='300' r='2' stroke-opacity='.5'/%3E%3Crect x='520' y='330' width='6' height='14' rx='1.5' stroke-opacity='.45'/%3E%3Ccircle cx='536' cy='300' r='5'/%3E%3Ccircle cx='536' cy='300' r='2' stroke-opacity='.5'/%3E%3Crect x='532' y='330' width='6' height='14' rx='1.5' stroke-opacity='.45'/%3E%3Ccircle cx='548' cy='300' r='5'/%3E%3Ccircle cx='548' cy='300' r='2' stroke-opacity='.5'/%3E%3Crect x='544' y='330' width='6' height='14' rx='1.5' stroke-opacity='.45'/%3E%3Ccircle cx='560' cy='300' r='5'/%3E%3Ccircle cx='560' cy='300' r='2' stroke-opacity='.5'/%3E%3Crect x='556' y='330' width='6' height='14' rx='1.5' stroke-opacity='.45'/%3E%3Ccircle cx='572' cy='300' r='5'/%3E%3Ccircle cx='572' cy='300' r='2' stroke-opacity='.5'/%3E%3Crect x='568' y='330' width='6' height='14' rx='1.5' stroke-opacity='.45'/%3E%3Ccircle cx='584' cy='300' r='5'/%3E%3Ccircle cx='584' cy='300' r='2' stroke-opacity='.5'/%3E%3Crect x='580' y='330' width='6' height='14' rx='1.5' stroke-opacity='.45'/%3E%3Crect x='60' y='540' width='102' height='16' rx='2' stroke-opacity='.5'/%3E%3Crect x='65' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='73' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='81' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='89' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='97' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='105' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='113' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='121' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='129' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='137' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='145' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='153' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='380' y='540' width='54' height='16' rx='2' stroke-opacity='.5'/%3E%3Crect x='385' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='393' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='401' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='409' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='417' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Crect x='425' y='544' width='4' height='8' stroke-opacity='.4'/%3E%3Ccircle cx='250' cy='60' r='3'/%3E%3Ccircle cx='250' cy='60' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='280' cy='120' r='3'/%3E%3Ccircle cx='280' cy='120' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='40' cy='200' r='3'/%3E%3Ccircle cx='40' cy='200' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='190' cy='180' r='3'/%3E%3Ccircle cx='190' cy='180' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='300' cy='220' r='3'/%3E%3Ccircle cx='300' cy='220' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='520' cy='210' r='3'/%3E%3Ccircle cx='520' cy='210' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='560' cy='420' r='3'/%3E%3Ccircle cx='560' cy='420' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='30' cy='470' r='3'/%3E%3Ccircle cx='30' cy='470' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='260' cy='400' r='3'/%3E%3Ccircle cx='260' cy='400' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='330' cy='330' r='3'/%3E%3Ccircle cx='330' cy='330' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='470' cy='500' r='3'/%3E%3Ccircle cx='470' cy='500' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='570' cy='560' r='3'/%3E%3Ccircle cx='570' cy='560' r='1' fill='%239aa2aa' fill-opacity='.5' stroke='none'/%3E%3Cpath d='M30 30h40M30 38h60M30 46h30M500 30h60M500 38h40' stroke-opacity='.18'/%3E%3C/svg%3E"),#16191d;
+ background-position:0 0,170px 130px,0 0;
+ border:1px solid rgba(255,255,255,.16);
+ box-shadow:0 30px 100px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.10);
+ display:flex;flex-direction:column;overflow:hidden}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:20px 28px 10px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--h);font-weight:600;letter-spacing:.02em;font-size:15px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--a);box-shadow:0 0 14px var(--a)}
+.ib{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;color:var(--t);border:1px solid var(--ln);background:var(--in);font-size:12px}
+.ib:hover{color:var(--h);border-color:rgba(108,195,255,.4)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{all:unset;cursor:pointer;flex:0 0 auto;padding:8px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--in);display:flex;flex-direction:column;gap:1px;min-width:92px;transition:.15s}
+.chip b{font-weight:600;color:var(--h);font-size:12.5px}
+.chip span{font-size:11px;color:var(--d)}
+.chip:hover{border-color:rgba(255,154,60,.45)}
+.chip.on{background:linear-gradient(135deg,rgba(255,154,60,.26),rgba(255,110,40,.14));border-color:rgba(255,154,60,.8);box-shadow:0 0 24px rgba(255,140,50,.22)}
+.chip.on b{color:#ffd7ad}.chip.on span{color:#d9a57a}
+.samples{margin:2px 20px 16px;padding:14px 16px;border-radius:22px;background:#0b0f14;border:1px solid rgba(255,255,255,.08)}
+.samples h2{font-size:12px;font-weight:800;letter-spacing:.2em;color:#fff;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.samples h2::before{content:'';width:4px;height:14px;border-radius:2px;background:#ff9a3c;box-shadow:0 0 10px rgba(255,154,60,.7)}
+.body{flex:1;min-height:0;display:grid;grid-template-columns:316px 1fr;gap:16px;padding:0 20px 20px}
+.panel{background:#0b0f14;border:1px solid var(--ln);border-radius:24px;min-height:0;overflow-y:auto}
+.ctl{padding:20px 22px}
+.h{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--d);margin:0 0 12px}
+.h:not(:first-child){margin-top:24px}
+.sl{margin-bottom:16px}
+.sl .lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.sl .lab b{color:var(--h);font-weight:600;font-size:13px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;outline:0;cursor:pointer;
+ background:linear-gradient(90deg,var(--a) var(--p,0%),rgba(255,255,255,.1) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--a);box-shadow:0 0 12px rgba(108,195,255,.5)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--a)}
+.seg{display:flex;padding:4px;border-radius:16px;background:rgba(0,0,0,.45);border:1px solid var(--ln);margin-bottom:12px}
+.seg button{all:unset;cursor:pointer;flex:1;text-align:center;padding:8px 2px;border-radius:12px;color:var(--t);font-weight:600;font-size:12px;transition:.2s;white-space:nowrap}
+.seg button:hover:not(.on){color:var(--h)}
+.seg button.on{color:#06121c;background:linear-gradient(135deg,var(--a),#b9e2ff);box-shadow:0 0 22px rgba(108,195,255,.35)}
+.sw{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;width:100%;padding:7px 0;color:var(--t)}
+.sw:hover{color:var(--h)}
+.sw u{position:relative;flex:0 0 auto;width:48px;height:29px;border-radius:29px;background:linear-gradient(180deg,#2c333b,#3d454f);box-shadow:inset 0 1px 3px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);transition:background .25s,box-shadow .25s;text-decoration:none}
+.sw u::after{content:"";position:absolute;top:2px;left:2px;width:25px;height:25px;border-radius:50%;background:linear-gradient(180deg,#fff,#e4eaf0);box-shadow:0 3px 7px rgba(0,0,0,.5),0 1px 1px rgba(0,0,0,.3),0 0 0 .5px rgba(0,0,0,.25);transition:left .25s cubic-bezier(.3,1.3,.5,1),width .15s}
+.sw:active u::after{width:30px}
+.sw.on{color:var(--h)}
+.sw.on u{background:linear-gradient(180deg,#9ad6ff,#4ea9f6);box-shadow:inset 0 1px 3px rgba(0,50,110,.45),inset 0 0 0 1px rgba(255,255,255,.25),0 0 14px rgba(108,195,255,.4)}
+.sw.on u::after{left:21px}
+.sw.on:active u::after{left:16px}
+.res{padding:22px 24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{padding:16px 18px;border-radius:18px;background:#121820;border:1px solid var(--ln)}
+.kpi small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--d)}
+.kpi strong{display:block;font-size:20px;line-height:1.25;color:var(--h);font-weight:600;margin:6px 0 4px;letter-spacing:-.01em}
+.kpi em{font-style:normal;font-size:11.5px;color:var(--d)}
+.note{display:flex;gap:10px;padding:12px 16px;border-radius:16px;background:#262014;border:1px solid rgba(242,184,102,.22);color:#e4c493;font-size:12px;margin-bottom:18px}
+.note ul{list-style:none;display:grid;gap:3px}
+.cols{display:grid;grid-template-columns:150px 1fr 1fr;gap:12px;padding:0 18px 8px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--d)}
+.cols span:last-child{color:var(--a)}
+.sec{border:1px solid var(--ln);border-radius:18px;background:#121820;margin-bottom:10px;overflow:hidden}
+.sh{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;padding:13px 18px}
+.sh:hover .t{color:#fff}
+.kr{cursor:pointer}.res{overflow-anchor:none}.sec:hover{border-color:rgba(255,255,255,.14)}
+.t{color:var(--h);font-weight:600;font-size:13.5px}
+.mo{display:flex;align-items:center;gap:10px;color:var(--d);font-size:11.5px}
+.mo svg{transition:transform .2s}
+.sec.open .mo svg{transform:rotate(180deg)}
+.rw{display:grid;grid-template-columns:150px 1fr 1fr;gap:12px;padding:6px 18px;align-items:baseline}
+.rw:last-child{padding-bottom:14px}
+.rw>span:first-child{color:var(--d)}
+.rw .m{color:var(--t)}
+.rw .r{color:var(--h);font-weight:500}
+.rw i{display:inline-block;width:5px;height:5px;border-radius:50%;margin-left:8px;vertical-align:middle;opacity:.8}
+.pub{background:var(--a)}.int{background:var(--a2)}.est{background:var(--w)}
+.ex{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.ex>div{overflow:hidden;border-top:0 solid var(--ln)}
+.sec.open .ex{grid-template-rows:1fr}
+.sec.open .ex>div{border-top-width:1px;margin-top:6px;padding-top:6px}
+.ft{display:flex;gap:16px;padding:6px 18px;color:var(--d);font-size:11px}
+.ft span i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px}
+.toast{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:12px;background:rgba(108,195,255,.15);border:1px solid rgba(108,195,255,.4);color:var(--a);opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+.panel::-webkit-scrollbar{width:8px}.panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:8px}
+@media(max-width:860px){body{overflow:auto;padding:12px;align-items:flex-start}.app{height:auto;border-radius:24px}.body{grid-template-columns:1fr}.panel{overflow:visible}.cols,.rw{grid-template-columns:110px 1fr 1fr}}
+
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.hd>div:last-child{justify-self:end}
+.mode{display:flex;padding:4px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--ln)}
+.mode button{all:unset;cursor:pointer;padding:8px 22px;border-radius:12px;color:var(--t);font-weight:600;font-size:13px;transition:.2s;white-space:nowrap}
+.mode button:hover:not(.on){color:var(--h)}
+.mode button.on{color:#06121c;background:linear-gradient(135deg,var(--a),#b9e2ff);box-shadow:0 0 22px rgba(108,195,255,.35)}
+.fl{font-size:11px;color:var(--d);margin:0 0 5px 2px}
+.g[hidden]{display:none}
+@media(max-width:860px){.hd{grid-template-columns:1fr;gap:10px}.hd>div:last-child{justify-self:start}}
+</style></head><body>
+<div class="app">
+ <div class="hd"><div class="logo"><i></i>Sizer</div>
+  <div class="mode" id="mode"><button data-m="SQS">SonarQube Server</button><button data-m="SQC">SonarQube Cloud</button></div>
+  <div style="display:flex;gap:8px"><button class="ib" id="ex">Expand all</button><button class="ib" id="cp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>JSON</button></div></div>
+ <div class="samples"><h2>SAMPLE CONFIGURATIONS</h2><div class="chips" id="pre"></div></div>
+ <div class="body">
+  <div class="panel ctl" id="ctl"></div>
+  <div class="panel res" id="res"></div>
+ </div>
+ <div class="toast" id="ts">Copied</div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+/* ---------- helpers ---------- */
+const f2v=(t,a,b)=>a*Math.pow(b/a,t/1000), v2f=(v,a,b)=>Math.round(1000*Math.log(v/a)/Math.log(b/a));
+const fmt=v=>v>=1000?(v/1000).toFixed(1).replace(/\.0$/,'')+'B':v>=10?Math.round(v)+'M':(+v.toFixed(2))+'M';
+/* ---------- sizing data ---------- */
+
+const LAD=[[2,4],[2,8],[4,8],[4,16],[8,16],[8,32]];           // single-node host ladder
+const CAP=[[1,208],[3,161],[10,381],[50,1233],[100,2000]];    // heavy analyses/h per tier (int)
+const DBT=[ // loc<=m : min{c,r,s}, rec{c,r}
+[1,{c:2,r:4,s:20},{c:2,r:8}],[3,{c:2,r:4,s:20},{c:2,r:8}],[10,{c:2,r:8,s:30},{c:4,r:16}],
+[50,{c:4,r:16,s:150},{c:4,r:32}],[100,{c:4,r:32,s:300},{c:8,r:64}],[1e9,{c:8,r:32,s:300},{c:16,r:64}]];
+const cap=l=>{for(const[m,v]of CAP)if(l<=m)return v;return 2000};
+const SZ=[2,4,8,16,32,48,64,96];
+const SIZE={2:'large',4:'xlarge',8:'2xlarge',16:'4xlarge',32:'8xlarge',48:'12xlarge',64:'16xlarge',96:'24xlarge'};
+function norm(c,r,mx){c=Math.max(c,Math.ceil(r/mx));return SZ.find(x=>x>=c)||c}
+function vm(cl,c,r){ if(cl==='On-prem')return'';
+ const k=r/c<=2?0:r/c<=4?1:2, cc=norm(c,r,[2,4,8][k]);
+ if(cl==='AWS')return['c7i','m7i','r7i'][k]+'.'+SIZE[cc];
+ if(cl==='Azure')return['Standard_F'+cc+'s_v2','Standard_D'+cc+'s_v5','Standard_E'+cc+'s_v5'][k];
+ return['c3-highcpu-'+cc,'n2-standard-'+cc,'n2-highmem-'+cc][k]}
+function dbi(cl,c,r){ if(cl==='On-prem')return'';
+ if(cl==='GCP')return`db-custom-${c}-${r*1024}`;
+ const k=r/c<=4?0:1, cc=norm(c,r,[4,8][k]);
+ if(cl==='AWS')return c===2&&r===4?'db.t4g.medium':(['db.m7g','db.r8g'][k]+'.'+SIZE[cc]);
+ return['Standard_D'+cc+'ds_v5','Standard_E'+cc+'ds_v5'][k]}
+const T=(a,b)=>a===b?a:a+' | '+b;
+
+/* ---------- presets ---------- */
+const DEF={mode:'SQS',ed:'EE',plat:'Docker',db:'PG',cloud:'AWS',ha:0,az:0,advsec:0,hunter:0,remed:0,vortex:0,ci:1,loc:10,devs:500,proj:200,aph:133,
+ region:'EU',devops:'GitHub',runner:'SaaS',ent:0,orgs:1};
+const P=[
+['SQS','Team','3M · DE',{ed:'DE',plat:'Docker',db:'PG',loc:3,devs:80,proj:60,aph:50,cloud:'On-prem'}],
+['SQS','Mid-market','10M · EE',{ed:'EE',plat:'VM',db:'PG',loc:10,devs:400,proj:250,aph:133,cloud:'AWS'}],
+['SQS','Finance','25M · MSSQL',{ed:'EE',plat:'VM',db:'MSSQL',loc:25,devs:1500,proj:900,aph:250,cloud:'On-prem',ha:1}],
+['SQS','Enterprise','50M · AWS',{ed:'EE',plat:'Docker',db:'PG',loc:50,devs:4000,proj:2500,aph:463,cloud:'AWS',ha:1,advsec:1}],
+['SQS','Large','100M · EE',{ed:'EE',plat:'Docker',db:'PG',loc:100,devs:9000,proj:6000,aph:800,cloud:'AWS',ha:1}],
+['SQS','DCE','150M · K8s',{ed:'DCE',plat:'K8s',db:'PG',loc:150,devs:12000,proj:9000,aph:1200,cloud:'AWS',ha:1,az:1}],
+['SQS','Agentic','30M · agents',{ed:'EE',plat:'K8s',db:'PG',loc:30,devs:2500,proj:1200,aph:300,cloud:'GCP',ha:1,hunter:1,remed:1,vortex:1}],
+['SQC','Startup','1M · Team',{loc:1,devs:25,proj:20,aph:29,region:'EU',devops:'GitHub',runner:'SaaS'}],
+['SQC','Mid-size','12M · GitLab',{loc:12,devs:600,proj:300,aph:150,region:'US',devops:'GitLab',runner:'Self-hosted',advsec:1}],
+['SQC','Enterprise','60M · multi-org',{loc:60,devs:5000,proj:3000,aph:500,region:'US',devops:'GitHub',runner:'Self-hosted',ent:1,orgs:12,hunter:1,remed:1,vortex:1,advsec:1}]
+];
+/* ---------- controls schema ---------- */
+const SQS_=m=>m==='SQS', SQC_=m=>m==='SQC';
+const SLD=[ // key,label,range(mode),show(S)
+['loc',S=>S.mode==='SQS'?'Lines of code (server)':'Billable LOC (private)',S=>S.mode==='SQS'?[0.1,1000]:[0.05,500],S=>1],
+['devs','Developers',S=>[5,50000],S=>1],
+['proj','Projects',S=>[5,50000],S=>S.mode==='SQS'||S.runner==='Self-hosted'],
+['aph','Analyses / hour (peak)',S=>[5,5000],S=>S.mode==='SQS'||S.runner==='Self-hosted'],
+['orgs','Organizations',S=>[1,500],S=>S.mode==='SQC'&&S.ent]];
+const SEL=[ // key,label,options,show
+['ed','Edition',['DE','EE','DCE'],S=>S.mode==='SQS'],
+['plat','Platform',['VM','Docker','K8s'],S=>S.mode==='SQS'],
+['db','Database',['PG','MSSQL','Oracle'],S=>S.mode==='SQS'],
+['cloud','Hosting',['AWS','Azure','GCP','On-prem'],S=>S.mode==='SQS'],
+['region','Region',['EU','US','AU'],S=>S.mode==='SQC'],
+['devops','DevOps platform',['GitHub','GitLab','Bitbucket','Azure'],S=>S.mode==='SQC'],
+['runner','CI runners',['SaaS','Self-hosted'],S=>S.mode==='SQC']];
+const TGL=[
+['ha','Database HA',S=>S.mode==='SQS'],['az','Three availability zones',S=>S.mode==='SQS'],
+['ci','CI scanners',S=>S.mode==='SQS'],['ent','Enterprise hierarchy',S=>S.mode==='SQC'],
+['advsec','Advanced Security (SCA, SAST)',S=>1],['hunter','Hunter Agent',S=>1],['remed','Remediation Agent',S=>1],['vortex','Vortex',S=>1]];
+let S={...DEF};
+/* ---------- engine ---------- */
+function size(S){return S.mode==='SQS'?sqs(S):sqc(S)}
+function agents(S,g,W){
+ const A=g('AGENTS'),runs=Math.max(1,Math.ceil(S.proj/200));
+ A('orchestrator','250m/512M req, 1 cpu/1G lim','2-5 replicas, 1 cpu/1G lim');
+ A('runtime hosts',runs,runs+1,'est');
+ A('runtime spec','2 vCPU / 4 GB','4 vCPU / 8 GB','est');
+ A('gpu','none','none');
+ A('os','Linux, kernel per prereqs, sandbox runtime','Kata on OpenShift');
+ A('shared storage',Math.max(50,Math.ceil(S.proj*0.05))+' GB',Math.max(200,Math.ceil(S.proj*0.2))+' GB','est');
+ A('retention','30 d','30 d + lifecycle');
+ if(S.vortex)A('vortex backend',Math.max(20,Math.ceil(S.proj*0.1))+' GB',Math.max(50,Math.ceil(S.proj*0.3))+' GB','est');
+ A('db growth','~15 MB-few GB / y','~15 MB-few GB / y');
+ A('subscription','separate per agent','separate per agent');
+}
+function scanners(S,g,tot,cloud){
+ const avg=Math.max(0.01,tot/Math.max(1,S.proj)),mins=3+avg*10,conc=Math.max(1,Math.ceil(S.aph*mins/60));
+ const C=g('CI SCANNERS');
+ C('concurrent',conc,Math.ceil(conc*1.3),'est');
+ C('spec / runner','2 vCPU / 4 GB','4 vCPU / '+Math.max(8,2*Math.ceil(4+avg))+' GB','est');
+ C('disk','10 GB','20 GB','est');
+ C('egress',cloud?'443 to SonarQube Cloud':'443 to server',cloud?'443 allow-list':'443, trusted cert','pub');
+ C('upload / scan','~1-20 MB','~1-20 MB','est');
+}
+function sqs(S){
+ const G=[],W=[];const g=(n)=>{const o={n,r:[]};G.push(o);return(k,a,b,s='pub')=>o.r.push([k,a,b===undefined?a:b,s])};
+ const loc=S.loc,aph=S.aph,dce=S.ed==='DCE'||loc>100,de=S.ed==='DE'&&!dce,heavy=S.hunter||S.remed||S.vortex;
+ if(S.ed==='DE'&&loc>10)W.push('DE above 10M LOC: use EE; DE not load tested');
+ if(S.ed==='DCE'&&loc<30)W.push('DCE internal range 30-100M+ LOC; EE likely sufficient');
+ if(loc>100&&S.ed!=='DCE')W.push('>100M LOC: DCE sized (single-node untested above 100M)');
+ if(loc>100)W.push('>100M LOC untested by docs; 1B RA used for shape');
+ if(loc>50&&aph>cap(loc))W.push('analyses/h exceeds tested heavy rate for tier ('+cap(loc)+'/h)');
+ if(S.plat==='K8s'&&S.cloud==='AWS')W.push('no Fargate / App Runner');
+ if(S.cloud==='Azure')W.push('no App Service / ACI / ACA');
+ if(S.db!=='PG')W.push(S.db+': sizing not load tested; start from PG sizing and monitor');
+ if(S.devs>3000)W.push('>3000 devs: monitor web heap/CPU for IDE connected mode');
+ const H=g('SQS');
+ if(!dce){
+  let lo=loc<=1?(de?0:1):loc<=10?1:4,hi=loc<=1?2:loc<=10?3:5;
+  if(aph>cap(loc)&&hi<5)hi++;
+  const[mc,mr]=LAD[lo],[rc,rr]=LAD[hi],cl=S.cloud;
+  H('cpu',mc+' vCPU',rc+' vCPU');H('gpu','none','none');H('ram',mr+' GB',rr+' GB');
+  H('ce workers',de?1:mc,de?1:rc);
+  H('disk',(loc<=10?30:50)+' GB SSD',(loc<=10?50:100)+' GB SSD','est');
+  H('iops',3000,6000,'est');H('free space','10% (150 GB if >1.5 TB)','10%');H('nodes',1,1);
+  if(cl!=='On-prem')H('instance',vm(cl,mc,mr),vm(cl,rc,rr));
+  H('heap web/ce/es',de?'1G / 1.5G / 0.5G':'2G / 4G / 2G',de?'1G / 1.5G / 0.5G':(rr>=32?'2G / 4G / 4G':'2G / 4G / 2G'));
+  if(S.plat==='K8s'){H('pod req',(mc*0.5).toFixed(1)+' cpu / '+mr+'Gi',(rc*0.5).toFixed(1)+' cpu / '+rr+'Gi','est');H('pod lim',mc+' cpu / '+mr+'Gi',rc+' cpu / '+rr+'Gi','est')}
+  if(S.plat==='Docker')H('container','cpus '+mc+' / mem '+mr+'G','cpus '+rc+' / mem '+rr+'G','est');
+ }else{
+  const app0=Math.max(2,Math.ceil(aph/800)),app1=app0+1,D=g('DCE');
+  D('app nodes',app0,app1,'est');
+  D('app spec','4 vCPU / 16 GB / 50 GB','8 vCPU / 32 GB / 50 GB SSD','int');
+  D('ce workers / app',4,4,'int');D('search nodes',3,3);
+  D('search spec','8 vCPU / 32 GB / 50 GB SSD','8 vCPU / 32 GB / '+(loc>100?250:100)+' GB SSD','int');
+  D('es heap','16 GB','16 GB');D('es disk watermark','10% free','10% free');
+  D('placement',S.az?'3 AZ, 1 search/AZ':'1 AZ ok','3 AZ, 1 search/AZ');
+  D('load balancer','http, health check, no sticky','http, health check, TLS');
+  if(S.plat==='K8s'){D('app pod req/lim','400m/800m cpu, 16384M','800m/1600m cpu, 16384M','int');D('search pod req/lim','400m/800m cpu, 3072M','800m/1600m cpu, 3072M','int');D('search pvc','100Gi',(loc>100?250:100)+'Gi NVMe','int')}
+  if(S.plat==='Docker')D('container','cpus 0.5 / mem 4096M','cpus 1 / mem 16G app','pub');
+  if(S.cloud!=='On-prem'){D('app instance',vm(S.cloud,4,16),vm(S.cloud,8,32));D('search instance',vm(S.cloud,8,32),vm(S.cloud,8,32))}
+  D('heap ce (4 workers)','-Xms12G -Xmx12G','-Xms12G -Xmx12G','int');
+  D('heap web/ce/es','2G / 4G / 2G','2G / 12G / 16G','int');
+ }
+ const t=DBT.find(x=>loc<=x[0]),mn=t[1],rc=t[2],asx=S.advsec?1.3:1;
+ const smin=Math.ceil(Math.max(mn.s,loc>100?300:3*loc)*asx),srec=loc>100?Math.ceil(3*loc*asx):Math.ceil(smin*1.3);
+ const B=g('DB '+S.db);
+ B('vcpu',mn.c,rc.c,'int');B('ram',mn.r+' GB',rc.r+' GB','int');
+ B('storage',smin+' GB SSD',srec+' GB SSD','int');B('iops',3000,6000,'est');
+ const op=S.cloud==='On-prem';
+ B('class',op?'fixed-perf, non-burstable':dbi(S.cloud,mn.c,mn.r),op?'fixed-perf, non-burstable':dbi(S.cloud,rc.c,rc.r),'int');
+ B('standby',S.ha?1:0,S.ha?2:1,'est');B('latency','low, same AZ','<1 ms same AZ','est');B('conn pool','120','120','int');
+ B('version',S.db==='PG'?'15-18':S.db==='MSSQL'?'2017-2025':'19c / 21c / 26ai',S.db==='PG'?'18':S.db==='MSSQL'?'2022+':'26ai / 19c');
+ B('setup',S.db==='PG'?'UTF8':S.db==='MSSQL'?'CS+AS collation, RCSI on':'thin, JDBC>=23.7.0.25.01, STANDARD, UTF8');
+ if(S.advsec)W.push('Advanced Security: DB storage +30%');
+ if(loc>100)W.push('DB storage: 1B RA says 300 GB, internal says 3 GB/M LOC; rec uses 3 GB/M');
+ const O=g('OS / JVM');
+ O('os','Linux x64/arm64, JDK 21|25','Ubuntu LTS, Docker/Helm');
+ O('vm.max_map_count','524288','524288');O('fs.file-max','131072','131072');
+ O('ulimit nofile / nproc','131072 / 8192','131072 / 8192');O('io scheduler','none/noop','none/noop');
+ O('storage','local SSD, no NFS/EFS','local NVMe SSD, no NFS/EFS');O('es heap','<=50% RAM, <=32 GB','<=50% RAM, <=32 GB');
+ O('proxy','nginx / ALB, TLS','nginx / ALB, trusted cert, body limit raised');
+ const N=g('NET'),dp=S.db==='PG'?5432:S.db==='MSSQL'?1433:1521;
+ N('in','443 users, CI, DevOps');N('out db',dp,dp);N('out smtp',25,25);N('proxy upstream',9000,'9000 (127.0.0.1)');
+ if(dce)N('cluster','hazelcast 9003, search 9001, es 9002','same + 3 isolated nets','est');
+ N('lan','1 Gbps',dce?'10 Gbps':'1 Gbps','est');
+ if(heavy)N('egress','LLM provider allow-list','LLM allow-list, restricted');
+ if(S.advsec)N('sca egress','api./scanner.sonarcloud.io 443','api./scanner.sonarcloud.io 443');
+ if(heavy)agents(S,g,W);
+ if(S.ci)scanners(S,g,loc,false);
+ return{G,W};
+}
+const GRAD={Free:0.05,Team:1.9};
+function plan(l,S,ent,addon){return ent?'Enterprise':l>1.9?'Enterprise':(l>0.05||S.devs>5||addon)?'Team':'Free'}
+function sqc(S){
+ const G=[],W=[];const g=(n)=>{const o={n,r:[]};G.push(o);return(k,a,b,s='pub')=>o.r.push([k,a,b===undefined?a:b,s])};
+ const loc=S.loc,rl=+(loc*1.15).toFixed(2),addon=S.hunter||S.remed||S.vortex,self=S.runner==='Self-hosted';
+ const pm=plan(loc,S,S.ent,addon),pr=plan(rl,S,S.ent,addon);
+ const Q=g('PLAN');
+ Q('plan',pm,pr);
+ Q('billable LOC',fmt(loc),fmt(rl),'est');
+ Q('LOC cap',pm==='Free'?'50k':pm==='Team'?'1.9M':'unlimited',pr==='Free'?'50k':pr==='Team'?'1.9M':'unlimited');
+ Q('members',pm==='Free'?'5':'unlimited',pr==='Free'?'5':'unlimited');
+ Q('analysis',pm==='Free'?'main branch only':'branches + PRs',pr==='Free'?'main branch only':'branches + PRs');
+ if(S.ent){
+  Q('organizations',S.orgs,S.orgs);
+  Q('LOC / org',fmt(loc/S.orgs),fmt(rl/S.orgs),'est');
+  Q('enterprise','hierarchy, portfolios','hierarchy, portfolios, dashboards');
+ }
+ if(loc>1.9&&!S.ent)W.push('>1.9M LOC: Enterprise plan required');
+ if(S.devs>5&&pm==='Team'&&loc<=0.05)W.push('>5 members: Free plan not enough');
+ if(S.devops==='GitLab')W.push('GitLab Self-Managed requires Enterprise plan');
+ if(S.devops==='Bitbucket')W.push('Bitbucket: Forge app required (Connect retired 2026-12-01)');
+ if(S.region==='AU')W.push('AU instance: confirm domains and IPs on the networking requirements page');
+ if(addon)W.push('Agents: annual Team or Enterprise plan, separate subscriptions');
+ if(S.advsec||addon){
+  const A=g('ADD-ONS');
+  if(S.advsec)A('advanced security','separate subscription','separate subscription');
+  if(S.hunter)A('hunter agent','separate subscription','annual Team or Enterprise');
+  if(S.remed)A('remediation agent','separate subscription','annual Team or Enterprise');
+  if(S.vortex)A('vortex','separate subscription','annual Team or Enterprise');
+ }
+ const reg={EU:['sonarcloud.io, *.sonarcloud.io','analysis-sensorcache-eu-central-1-prod.s3.eu-central-1.amazonaws.com'],
+  US:['sonarqube.us, *.sonarqube.us','analysis-sensorcache-us-east-1-produs1.s3.amazonaws.com'],
+  AU:['see networking docs','analysis-sensorcache-ap-southeast-2-prodau1.s3.ap-southeast-2.amazonaws.com']}[S.region];
+ const N=g('SQC NET');
+ N('outbound domains',reg[0],reg[0]);
+ N('ports','443','443');
+ N('sensor cache','optional; slower scans if blocked',reg[1]);
+ N('ip allow list','only if enforced','CI runner egress IPs added');
+ N('idp / auth0','allow Auth0 IPs for IdP','allow Auth0 IPs for IdP');
+ if(S.devops==='GitHub')N('github ip list','enable for installed apps','enable for installed apps');
+ if(S.region!=='EU')N('scanner flag','sonar.region='+S.region.toLowerCase(),'sonar.region='+S.region.toLowerCase(),S.region==='US'?'pub':'est');
+ if(addon)N('agent egress','LLM provider allow-list','LLM allow-list');
+ if(self)scanners(S,g,loc,true);
+ return{G,W};
+}
+/* ---------- ui ---------- */
+const KEY={'SQS':['cpu','ram','disk','instance'],'DCE':['app nodes','app spec','search nodes','search spec'],'DB':['vcpu','ram','storage','class'],'OS / JVM':['os','vm.max_map_count','proxy'],'NET':['in','out db','lan'],'AGENTS':['runtime hosts','runtime spec','shared storage'],'PLAN':['plan','billable LOC','LOC cap','members'],'ADD-ONS':['advanced security','hunter agent','remediation agent','vortex'],'SQC NET':['outbound domains','ports','sensor cache'],'CI SCANNERS':['concurrent','spec / runner','egress']};
+const NAME={'SQS':'SonarQube Server','DCE':'Data Center cluster','DB':'Database','OS / JVM':'OS & JVM','NET':'Network','AGENTS':'Agents','PLAN':'Subscription','ADD-ONS':'Add-ons','SQC NET':'Network access','CI SCANNERS':'CI scanners'};
+const gid=n=>n.startsWith('DB ')?'DB':n;
+const LB={cpu:'CPU',ram:'Memory',gpu:'GPU',os:'OS',vcpu:'vCPU',iops:'IOPS',lan:'LAN',in:'Inbound','out db':'Outbound DB','out smtp':'Outbound SMTP',db:'DB','ce workers':'CE workers','ce workers / app':'CE workers / app','es heap':'ES heap','es disk watermark':'ES disk watermark','heap web/ce/es':'Heap web / CE / ES','heap ce (4 workers)':'Heap CE (4 workers)','billable LOC':'Billable LOC','LOC cap':'LOC cap','LOC / org':'LOC / org','idp / auth0':'IdP / Auth0','github ip list':'GitHub IP list','sca egress':'SCA egress'};
+const up=s=>LB[s]||s[0].toUpperCase()+s.slice(1);
+const OPEN=new Set();let LAST;
+function build(){
+ let h='<div class="g" data-s="s"><div class="h">Scale</div>';
+ for(const[k,l]of SLD)h+=`<div class="sl g" data-c="${k}"><div class="lab"><span id="l_${k}"></span><b id="v_${k}"></b></div><input type="range" min="0" max="1000" id="r_${k}"></div>`;
+ h+='</div><div class="h">Stack</div>';
+ for(const[k,l]of SEL)h+=`<div class="g" data-c="${k}"><div class="fl">${l}</div><div class="seg" id="o_${k}">${SELopts(k)}</div></div>`;
+ h+='<div class="h">Options</div>';
+ for(const[k,l]of TGL)h+=`<button class="sw g" data-c="${k}" id="t_${k}"><span>${l}</span><u></u></button>`;
+ $('#ctl').innerHTML=h;
+ for(const[k,,rg]of SLD){const r=$('#r_'+k);r.oninput=()=>{const[a,b]=rg(S);const v=f2v(+r.value,a,b);S[k]=k==='loc'?+v.toFixed(2):Math.round(v);sync(1)}}
+ for(const[k]of SEL)$('#o_'+k).onclick=e=>{const v=e.target.dataset.v;if(v){S[k]=v;sync(1)}};
+ for(const[k]of TGL)$('#t_'+k).onclick=()=>{S[k]=S[k]?0:1;sync(1)};
+}
+function SELopts(k){return SEL.find(x=>x[0]===k)[2].map(x=>`<button data-v="${x}">${x}</button>`).join('')}
+function chips(){
+ const pr=$('#pre');pr.innerHTML='';
+ P.filter(p=>p[0]===S.mode).forEach(p=>{const b=document.createElement('button');b.className='chip';b.innerHTML=`<b>${p[1]}</b><span>${p[2]}</span>`;b.dataset.n=p[1];
+  b.onclick=()=>{S={...DEF,mode:p[0],...p[3]};sync();document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b))};pr.append(b)});
+}
+function setMode(m,first){
+ S={...DEF,mode:m};chips();const list=P.filter(p=>p[0]===m);
+ document.querySelectorAll('#pre .chip')[m==='SQS'?1:0].click();$('#res').scrollTop=0;
+}
+function sync(custom){
+ if(custom)document.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));
+ document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
+ for(const[k,l,rg,sh]of SLD){const[a,b]=rg(S);S[k]=Math.max(a,Math.min(b,S[k]));const p=Math.max(0,Math.min(1000,v2f(S[k],a,b)));const r=$('#r_'+k);r.value=p;r.style.setProperty('--p',p/10+'%');
+  $('#l_'+k).textContent=typeof l==='function'?l(S):l;$('#v_'+k).textContent=k==='loc'?fmt(S[k]):S[k].toLocaleString();document.querySelector(`[data-c="${k}"]`).hidden=!sh(S)}
+ for(const[k,,,sh]of SEL){document.querySelectorAll('#o_'+k+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===S[k]));document.querySelector(`[data-c="${k}"]`).hidden=!sh(S)}
+ for(const[k,,sh]of TGL){const e=$('#t_'+k);e.classList.toggle('on',!!S[k]);e.hidden=!sh(S)}
+ render();
+}
+const row=([k,a,b,s],id)=>`<div class="rw" data-a="${id}|${k}"><span>${up(k)}</span><span class="m">${a}</span><span class="r">${b}<i class="${s}" title="${{pub:'public docs',int:'internal docs',est:'estimate'}[s]}"></i></span></div>`;
+function kpis(G){
+ const get=(g,k)=>{const x=G.find(y=>gid(y.n)===g);const r=x&&x.r.find(z=>z[0]===k);return r?[r[1],r[2]]:null};
+ const T=[];
+ const cpu=get('SQS','cpu'),ram=get('SQS','ram');
+ if(cpu)T.push(['Compute',cpu[1]+' · '+ram[1],'min '+cpu[0]+' · '+ram[0]]);
+ const an=get('DCE','app nodes'),sn=get('DCE','search nodes');
+ if(an)T.push(['Cluster',an[1]+' app + '+sn[1]+' search','min '+an[0]+' + '+sn[0]]);
+ const dc=get('DB','vcpu'),dr=get('DB','ram'),ds=get('DB','storage');
+ if(dc)T.push(['Database',dc[1]+' vCPU · '+dr[1],'min '+dc[0]+' vCPU · '+dr[0]]);
+ if(ds)T.push(['Storage',ds[1].replace(' SSD',''),'min '+ds[0].replace(' SSD','')]);
+ const pl=get('PLAN','plan'),bl=get('PLAN','billable LOC');
+ if(pl){T.push(['Plan',pl[1],'min '+pl[0]]);T.push(['Billable LOC',bl[1],'min '+bl[0]])}
+ const lo=get('PLAN','LOC / org');if(lo)T.push(['LOC / org',lo[1],'min '+lo[0]]);
+ const cc=get('CI SCANNERS','concurrent'),cs=get('CI SCANNERS','spec / runner');
+ if(cc)T.push(['Scanners',cc[1]+' runners',cs[1]+' each · min '+cc[0]]);
+ return T.map(([a,b,c],i)=>`<div class="kpi" data-a="kpi:${i}"><small>${a}</small><strong>${b}</strong><em>${c}</em></div>`).join('');
+}
+function render(){
+ const R=$('#res'),keep=anchor(R);
+ const{G,W}=size(S);LAST={in:S,out:G,warn:W};
+ let h=`<div class="kpis">${kpis(G)}</div>`;
+ if(W.length)h+=`<div class="note"><span>!</span><ul>${W.map(w=>`<li>${w}</li>`).join('')}</ul></div>`;
+ h+='<div class="cols"><span></span><span>Minimum</span><span>Recommended</span></div>';
+ for(const g of G.filter(x=>x.r.length)){
+  const id=gid(g.n),ks=KEY[id]||[],key=g.r.filter(r=>ks.includes(r[0])),rest=g.r.filter(r=>!ks.includes(r[0]));
+  const nm=id==='DB'?'Database · '+g.n.slice(3):NAME[id]||id;
+  h+=`<section class="sec${OPEN.has(id)?' open':''}" data-g="${id}" data-a="sec:${id}"><button class="sh"><span class="t">${nm}</span><span class="mo">${rest.length?'+'+rest.length+' details':''}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></button>`;
+  h+=`<div class="kr">${key.map(r=>row(r,id)).join('')}</div>`;
+  if(rest.length)h+=`<div class="ex"><div>${rest.map(r=>row(r,id)).join('')}</div></div>`;
+  h+='</section>';
+ }
+ h+='<div class="ft"><span><i class="pub"></i>public docs</span><span><i class="int"></i>internal docs</span><span><i class="est"></i>estimate</span></div>';
+ R.innerHTML=h;
+ restore(R,keep);
+ document.querySelectorAll('.sec').forEach(s=>{const id=s.dataset.g,t=()=>{s.classList.toggle('open');s.classList.contains('open')?OPEN.add(id):OPEN.delete(id);ex()};s.querySelector('.sh').onclick=t;s.querySelector('.kr').onclick=t});
+ ex();
+}
+function anchor(R){
+ const t=R.getBoundingClientRect().top,list=[];
+ for(const e of R.querySelectorAll('[data-a]')){const b=e.getBoundingClientRect();if(b.height>0&&b.bottom>t+1)list.push([e.dataset.a,b.top-t])}
+ return{top:R.scrollTop,list};
+}
+function restore(R,k){
+ R.scrollTop=k.top;if(!k.top)return;
+ const t=R.getBoundingClientRect().top;
+ for(const[a,off]of k.list){const e=[...R.querySelectorAll('[data-a]')].find(x=>x.dataset.a===a);
+  if(e&&e.getBoundingClientRect().height>0){R.scrollTop+=(e.getBoundingClientRect().top-t)-off;return}}
+}
+function ex(){const n=document.querySelectorAll('.sec').length,o=document.querySelectorAll('.sec.open').length;$('#ex').textContent=o===n?'Collapse all':'Expand all'}
+$('#ex').onclick=()=>{const s=[...document.querySelectorAll('.sec')],all=s.every(x=>x.classList.contains('open'));s.forEach(x=>{x.classList.toggle('open',!all);all?OPEN.delete(x.dataset.g):OPEN.add(x.dataset.g)});ex()};
+$('#mode').onclick=e=>{const m=e.target.dataset.m;if(m&&m!==S.mode)setMode(m)};
+$('#cp').onclick=()=>{navigator.clipboard.writeText(JSON.stringify(LAST,null,1));const t=$('#ts');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1200)};
+build();setMode('SQS');
+</script></body></html>
