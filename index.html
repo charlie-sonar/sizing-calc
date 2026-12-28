@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 
-:root{--bg:#04060a;--a:#6cc3ff;--a2:#3d7bff;--t:#9aa6b2;--h:#eef3f7;--d:#5d6a77;--w:#f2b866;--card:rgba(13,18,24,.84);--in:rgba(255,255,255,.035);--ln:rgba(255,255,255,.07)}
+:root{--bg:#04060a;--a:#6cc3ff;--a2:#3d7bff;--t:#9aa6b2;--h:#eef3f7;--d:#8a97a4;--w:#f2b866;--card:rgba(13,18,24,.84);--in:rgba(255,255,255,.035);--ln:rgba(255,255,255,.07)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font:13px/1.5 Inter,-apple-system,"SF Pro Text",system-ui,sans-serif;color:var(--t);font-variant-numeric:tabular-nums;
@@ -101,6 +101,18 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .fl{font-size:11px;color:var(--d);margin:0 0 5px 2px}
 .g[hidden]{display:none}
 @media(max-width:860px){.hd{grid-template-columns:1fr;gap:10px}.hd>div:last-child{justify-self:start}}
+
+/* slate metal foreground */
+.panel,.samples{background:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,rgba(0,0,0,.035) 1px 3px),linear-gradient(145deg,#3a424c 0%,#2b323a 50%,#343c45 100%);
+ border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.55),0 10px 28px rgba(0,0,0,.55)}
+.sec,.kpi{background:repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,rgba(0,0,0,.03) 1px 3px),linear-gradient(180deg,#2a3139,#21272e);
+ border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.3)}
+.chip{background:linear-gradient(180deg,#2d343c,#232930);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 3px rgba(0,0,0,.4)}
+.chip.on{background:linear-gradient(135deg,rgba(255,154,60,.3),rgba(255,110,40,.16)),linear-gradient(180deg,#2d343c,#232930)}
+.ex>div{border-top-color:rgba(255,255,255,.08)}
+.sec.open .ex>div{border-top-color:rgba(255,255,255,.1)}
+.t,.kpi strong,.rw .r{text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2)}
 </style></head><body>
 <div class="app">
  <div class="hd"><div class="logo"><i></i>Sizer</div>
