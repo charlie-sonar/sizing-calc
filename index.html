@@ -113,6 +113,20 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .sec.open .ex>div{border-top-color:rgba(255,255,255,.1)}
 .t,.kpi strong,.rw .r{text-shadow:0 1px 0 rgba(0,0,0,.35)}
 .panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2)}
+
+/* one-line collapsed headers */
+.sh{gap:14px}
+.sh .t{flex:none}
+.sh .sum{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--d);font-size:12.5px;
+ -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);transition:opacity .2s}
+.sh svg{flex:none;color:var(--d);transition:transform .2s}
+.sec.open .sh svg{transform:rotate(180deg)}
+.sec.open .sh .sum{opacity:0}
+.ex>div .cols{padding-top:4px}
+.nt{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:7px 18px;align-items:baseline}
+.nt b{font-weight:500;color:#e4c493}
+.nt span{color:var(--t)}
+.nt:last-child{padding-bottom:14px}
 </style></head><body>
 <div class="app">
  <div class="hd"><div class="logo"><i></i>Sizer</div>
@@ -154,19 +168,19 @@ function dbi(cl,c,r){ if(cl==='On-prem')return'';
 const T=(a,b)=>a===b?a:a+' | '+b;
 
 /* ---------- presets ---------- */
-const DEF={mode:'SQS',ed:'EE',plat:'Docker',db:'PG',cloud:'AWS',ha:0,az:0,advsec:0,hunter:0,remed:0,vortex:0,ci:1,loc:10,devs:500,proj:200,aph:133,
+const DEF={mode:'SQS',ed:'EE',plat:'Docker',db:'PG',cloud:'AWS',az:0,advsec:0,hunter:0,remed:0,vortex:0,ci:1,loc:10,devs:500,proj:200,aph:133,
  region:'EU',devops:'GitHub',runner:'SaaS',ent:0,orgs:1};
 const P=[
-['SQS','Team','3M · DE',{ed:'DE',plat:'Docker',db:'PG',loc:3,devs:80,proj:60,aph:50,cloud:'On-prem'}],
-['SQS','Mid-market','10M · EE',{ed:'EE',plat:'VM',db:'PG',loc:10,devs:400,proj:250,aph:133,cloud:'AWS'}],
-['SQS','Finance','25M · MSSQL',{ed:'EE',plat:'VM',db:'MSSQL',loc:25,devs:1500,proj:900,aph:250,cloud:'On-prem',ha:1}],
-['SQS','Enterprise','50M · AWS',{ed:'EE',plat:'Docker',db:'PG',loc:50,devs:4000,proj:2500,aph:463,cloud:'AWS',ha:1,advsec:1}],
-['SQS','Large','100M · EE',{ed:'EE',plat:'Docker',db:'PG',loc:100,devs:9000,proj:6000,aph:800,cloud:'AWS',ha:1}],
-['SQS','DCE','150M · K8s',{ed:'DCE',plat:'K8s',db:'PG',loc:150,devs:12000,proj:9000,aph:1200,cloud:'AWS',ha:1,az:1}],
-['SQS','Agentic','30M · agents',{ed:'EE',plat:'K8s',db:'PG',loc:30,devs:2500,proj:1200,aph:300,cloud:'GCP',ha:1,hunter:1,remed:1,vortex:1}],
-['SQC','Startup','1M · Team',{loc:1,devs:25,proj:20,aph:29,region:'EU',devops:'GitHub',runner:'SaaS'}],
-['SQC','Mid-size','12M · GitLab',{loc:12,devs:600,proj:300,aph:150,region:'US',devops:'GitLab',runner:'Self-hosted',advsec:1}],
-['SQC','Enterprise','60M · multi-org',{loc:60,devs:5000,proj:3000,aph:500,region:'US',devops:'GitHub',runner:'Self-hosted',ent:1,orgs:12,hunter:1,remed:1,vortex:1,advsec:1}]
+['SQS','Kestrel Labs','3M · DE',{ed:'DE',plat:'Docker',db:'PG',loc:3,devs:80,proj:60,aph:50,cloud:'On-prem'}],
+['SQS','Quillstone','10M · EE',{ed:'EE',plat:'Java/ZIP',db:'PG',loc:10,devs:400,proj:250,aph:133,cloud:'AWS'}],
+['SQS','Corvane Capital','25M · MSSQL',{ed:'EE',plat:'Java/ZIP',db:'MSSQL',loc:25,devs:1500,proj:900,aph:250,cloud:'On-prem'}],
+['SQS','Helix Retail','50M · AWS',{ed:'EE',plat:'Docker',db:'PG',loc:50,devs:4000,proj:2500,aph:463,cloud:'AWS',advsec:1}],
+['SQS','Valdora Telecom','100M · EE',{ed:'EE',plat:'Docker',db:'PG',loc:100,devs:9000,proj:6000,aph:800,cloud:'AWS'}],
+['SQS','Tarnwick Logistics','150M · Helm',{ed:'DCE',plat:'Helm/k8s',db:'PG',loc:150,devs:12000,proj:9000,aph:1200,cloud:'AWS',az:1}],
+['SQS','Parallax AI','30M · agents',{ed:'EE',plat:'Helm/k8s',db:'PG',loc:30,devs:2500,proj:1200,aph:300,cloud:'GCP',hunter:1,remed:1,vortex:1}],
+['SQC','Lumo Apps','1M · Team',{loc:1,devs:25,proj:20,aph:29,region:'EU',devops:'GitHub',runner:'SaaS'}],
+['SQC','Fernbridge','12M · GitLab',{loc:12,devs:600,proj:300,aph:150,region:'US',devops:'GitLab',runner:'Self-hosted',advsec:1}],
+['SQC','Orbitrade Group','60M · multi-org',{loc:60,devs:5000,proj:3000,aph:500,region:'US',devops:'GitHub',runner:'Self-hosted',ent:1,orgs:12,hunter:1,remed:1,vortex:1,advsec:1}]
 ];
 /* ---------- controls schema ---------- */
 const SQS_=m=>m==='SQS', SQC_=m=>m==='SQC';
@@ -178,14 +192,14 @@ const SLD=[ // key,label,range(mode),show(S)
 ['orgs','Organizations',S=>[1,500],S=>S.mode==='SQC'&&S.ent]];
 const SEL=[ // key,label,options,show
 ['ed','Edition',['DE','EE','DCE'],S=>S.mode==='SQS'],
-['plat','Platform',['VM','Docker','K8s'],S=>S.mode==='SQS'],
+['plat','Platform',['Java/ZIP','Docker','Helm/k8s'],S=>S.mode==='SQS'],
 ['db','Database',['PG','MSSQL','Oracle'],S=>S.mode==='SQS'],
 ['cloud','Hosting',['AWS','Azure','GCP','On-prem'],S=>S.mode==='SQS'],
 ['region','Region',['EU','US','AU'],S=>S.mode==='SQC'],
 ['devops','DevOps platform',['GitHub','GitLab','Bitbucket','Azure'],S=>S.mode==='SQC'],
 ['runner','CI runners',['SaaS','Self-hosted'],S=>S.mode==='SQC']];
 const TGL=[
-['ha','Database HA',S=>S.mode==='SQS'],['az','Three availability zones',S=>S.mode==='SQS'],
+['az','Three availability zones',S=>S.mode==='SQS'],
 ['ci','CI scanners',S=>S.mode==='SQS'],['ent','Enterprise hierarchy',S=>S.mode==='SQC'],
 ['advsec','Advanced Security (SCA, SAST)',S=>1],['hunter','Hunter Agent',S=>1],['remed','Remediation Agent',S=>1],['vortex','Vortex',S=>1]];
 let S={...DEF};
@@ -196,7 +210,6 @@ function agents(S,g,W){
  A('orchestrator','250m/512M req, 1 cpu/1G lim','2-5 replicas, 1 cpu/1G lim');
  A('runtime hosts',runs,runs+1,'est');
  A('runtime spec','2 vCPU / 4 GB','4 vCPU / 8 GB','est');
- A('gpu','none','none');
  A('os','Linux, kernel per prereqs, sandbox runtime','Kata on OpenShift');
  A('shared storage',Math.max(50,Math.ceil(S.proj*0.05))+' GB',Math.max(200,Math.ceil(S.proj*0.2))+' GB','est');
  A('retention','30 d','30 d + lifecycle');
@@ -209,9 +222,7 @@ function scanners(S,g,tot,cloud){
  const C=g('CI SCANNERS');
  C('concurrent',conc,Math.ceil(conc*1.3),'est');
  C('spec / runner','2 vCPU / 4 GB','4 vCPU / '+Math.max(8,2*Math.ceil(4+avg))+' GB','est');
- C('disk','10 GB','20 GB','est');
  C('egress',cloud?'443 to SonarQube Cloud':'443 to server',cloud?'443 allow-list':'443, trusted cert','pub');
- C('upload / scan','~1-20 MB','~1-20 MB','est');
 }
 function sqs(S){
  const G=[],W=[];const g=(n)=>{const o={n,r:[]};G.push(o);return(k,a,b,s='pub')=>o.r.push([k,a,b===undefined?a:b,s])};
@@ -221,7 +232,7 @@ function sqs(S){
  if(loc>100&&S.ed!=='DCE')W.push('>100M LOC: DCE sized (single-node untested above 100M)');
  if(loc>100)W.push('>100M LOC untested by docs; 1B RA used for shape');
  if(loc>50&&aph>cap(loc))W.push('analyses/h exceeds tested heavy rate for tier ('+cap(loc)+'/h)');
- if(S.plat==='K8s'&&S.cloud==='AWS')W.push('no Fargate / App Runner');
+ if(S.plat==='Helm/k8s'&&S.cloud==='AWS')W.push('no Fargate / App Runner');
  if(S.cloud==='Azure')W.push('no App Service / ACI / ACA');
  if(S.db!=='PG')W.push(S.db+': sizing not load tested; start from PG sizing and monitor');
  if(S.devs>3000)W.push('>3000 devs: monitor web heap/CPU for IDE connected mode');
@@ -230,13 +241,13 @@ function sqs(S){
   let lo=loc<=1?(de?0:1):loc<=10?1:4,hi=loc<=1?2:loc<=10?3:5;
   if(aph>cap(loc)&&hi<5)hi++;
   const[mc,mr]=LAD[lo],[rc,rr]=LAD[hi],cl=S.cloud;
-  H('cpu',mc+' vCPU',rc+' vCPU');H('gpu','none','none');H('ram',mr+' GB',rr+' GB');
+  H('cpu',mc+' vCPU',rc+' vCPU');H('ram',mr+' GB',rr+' GB');
   H('ce workers',de?1:mc,de?1:rc);
   H('disk',(loc<=10?30:50)+' GB SSD',(loc<=10?50:100)+' GB SSD','est');
-  H('iops',3000,6000,'est');H('free space','10% (150 GB if >1.5 TB)','10%');H('nodes',1,1);
+  H('iops',3000,6000,'est');H('free space','10% (150 GB if >1.5 TB)','10%');
   if(cl!=='On-prem')H('instance',vm(cl,mc,mr),vm(cl,rc,rr));
   H('heap web/ce/es',de?'1G / 1.5G / 0.5G':'2G / 4G / 2G',de?'1G / 1.5G / 0.5G':(rr>=32?'2G / 4G / 4G':'2G / 4G / 2G'));
-  if(S.plat==='K8s'){H('pod req',(mc*0.5).toFixed(1)+' cpu / '+mr+'Gi',(rc*0.5).toFixed(1)+' cpu / '+rr+'Gi','est');H('pod lim',mc+' cpu / '+mr+'Gi',rc+' cpu / '+rr+'Gi','est')}
+  if(S.plat==='Helm/k8s'){H('pod req',(mc*0.5).toFixed(1)+' cpu / '+mr+'Gi',(rc*0.5).toFixed(1)+' cpu / '+rr+'Gi','est');H('pod lim',mc+' cpu / '+mr+'Gi',rc+' cpu / '+rr+'Gi','est')}
   if(S.plat==='Docker')H('container','cpus '+mc+' / mem '+mr+'G','cpus '+rc+' / mem '+rr+'G','est');
  }else{
   const app0=Math.max(2,Math.ceil(aph/800)),app1=app0+1,D=g('DCE');
@@ -247,7 +258,7 @@ function sqs(S){
   D('es heap','16 GB','16 GB');D('es disk watermark','10% free','10% free');
   D('placement',S.az?'3 AZ, 1 search/AZ':'1 AZ ok','3 AZ, 1 search/AZ');
   D('load balancer','http, health check, no sticky','http, health check, TLS');
-  if(S.plat==='K8s'){D('app pod req/lim','400m/800m cpu, 16384M','800m/1600m cpu, 16384M','int');D('search pod req/lim','400m/800m cpu, 3072M','800m/1600m cpu, 3072M','int');D('search pvc','100Gi',(loc>100?250:100)+'Gi NVMe','int')}
+  if(S.plat==='Helm/k8s'){D('app pod req/lim','400m/800m cpu, 16384M','800m/1600m cpu, 16384M','int');D('search pod req/lim','400m/800m cpu, 3072M','800m/1600m cpu, 3072M','int');D('search pvc','100Gi',(loc>100?250:100)+'Gi NVMe','int')}
   if(S.plat==='Docker')D('container','cpus 0.5 / mem 4096M','cpus 1 / mem 16G app','pub');
   if(S.cloud!=='On-prem'){D('app instance',vm(S.cloud,4,16),vm(S.cloud,8,32));D('search instance',vm(S.cloud,8,32),vm(S.cloud,8,32))}
   D('heap ce (4 workers)','-Xms12G -Xmx12G','-Xms12G -Xmx12G','int');
@@ -259,27 +270,29 @@ function sqs(S){
  B('vcpu',mn.c,rc.c,'int');B('ram',mn.r+' GB',rc.r+' GB','int');
  B('storage',smin+' GB SSD',srec+' GB SSD','int');B('iops',3000,6000,'est');
  const op=S.cloud==='On-prem';
- B('class',op?'fixed-perf, non-burstable':dbi(S.cloud,mn.c,mn.r),op?'fixed-perf, non-burstable':dbi(S.cloud,rc.c,rc.r),'int');
- B('standby',S.ha?1:0,S.ha?2:1,'est');B('latency','low, same AZ','<1 ms same AZ','est');B('conn pool','120','120','int');
+ if(!op)B('instance',dbi(S.cloud,mn.c,mn.r),dbi(S.cloud,rc.c,rc.r),'int');
+ B('latency','low, same AZ','<1 ms same AZ','est');B('conn pool','120','120','int');
  B('version',S.db==='PG'?'15-18':S.db==='MSSQL'?'2017-2025':'19c / 21c / 26ai',S.db==='PG'?'18':S.db==='MSSQL'?'2022+':'26ai / 19c');
- B('setup',S.db==='PG'?'UTF8':S.db==='MSSQL'?'CS+AS collation, RCSI on':'thin, JDBC>=23.7.0.25.01, STANDARD, UTF8');
  if(S.advsec)W.push('Advanced Security: DB storage +30%');
  if(loc>100)W.push('DB storage: 1B RA says 300 GB, internal says 3 GB/M LOC; rec uses 3 GB/M');
  const O=g('OS / JVM');
  O('os','Linux x64/arm64, JDK 21|25','Ubuntu LTS, Docker/Helm');
- O('vm.max_map_count','524288','524288');O('fs.file-max','131072','131072');
- O('ulimit nofile / nproc','131072 / 8192','131072 / 8192');O('io scheduler','none/noop','none/noop');
- O('storage','local SSD, no NFS/EFS','local NVMe SSD, no NFS/EFS');O('es heap','<=50% RAM, <=32 GB','<=50% RAM, <=32 GB');
  O('proxy','nginx / ALB, TLS','nginx / ALB, trusted cert, body limit raised');
- const N=g('NET'),dp=S.db==='PG'?5432:S.db==='MSSQL'?1433:1521;
- N('in','443 users, CI, DevOps');N('out db',dp,dp);N('out smtp',25,25);N('proxy upstream',9000,'9000 (127.0.0.1)');
- if(dce)N('cluster','hazelcast 9003, search 9001, es 9002','same + 3 isolated nets','est');
+ const N=g('NET'),dp=S.db==='PG'?5432:S.db==='MSSQL'?1433:1521,dn=S.db==='PG'?'PostgreSQL':S.db==='MSSQL'?'SQL Server':'Oracle';
+ N('in','443 users, CI, DevOps');N('db port',dp+' '+dn,dp+' '+dn);
  N('lan','1 Gbps',dce?'10 Gbps':'1 Gbps','est');
  if(heavy)N('egress','LLM provider allow-list','LLM allow-list, restricted');
  if(S.advsec)N('sca egress','api./scanner.sonarcloud.io 443','api./scanner.sonarcloud.io 443');
  if(heavy)agents(S,g,W);
  if(S.ci)scanners(S,g,loc,false);
- return{G,W};
+ const NT=[];
+ NT.push(['Storage','Local SSD/NVMe only for Elasticsearch data. No NFS, SMB/CIFS, NAS or EFS.']);
+ NT.push(['Linux host limits','vm.max_map_count >= 524288, fs.file-max >= 131072, nofile 131072, nproc 8192. Below these, Elasticsearch fails its startup checks. Docker/Helm: set on the host/node.']);
+ if(S.db==='MSSQL')NT.push(['SQL Server','Case-sensitive, accent-sensitive collation. READ_COMMITTED_SNAPSHOT ON, otherwise deadlocks under load. Add encrypt=false or trustServerCertificate=true to the JDBC URL if encryption is not available/validated.']);
+ if(S.db==='Oracle')NT.push(['Oracle','JDBC driver >= 23.7.0.25.01, thin mode only. MAX_STRING_SIZE=STANDARD. UTF8-family charset. Older 19.x/21.x drivers fail with "Invalid column type: 16".']);
+ if(S.cloud!=='On-prem'&&loc>10)NT.push(['DB instance class','Avoid burstable classes (t-series) above 10M LOC: CPU credits exhaust under sustained load and extra CPU is billed.']);
+ NT.push(['Reverse proxy','Raise the request body size limit. Large analysis uploads otherwise fail with HTTP 413 and lose precision.']);
+ return{G,W,N:NT};
 }
 const GRAD={Free:0.05,Team:1.9};
 function plan(l,S,ent,addon){return ent?'Enterprise':l>1.9?'Enterprise':(l>0.05||S.devs>5||addon)?'Team':'Free'}
@@ -327,10 +340,10 @@ function sqc(S){
  return{G,W};
 }
 /* ---------- ui ---------- */
-const KEY={'SQS':['cpu','ram','disk','instance'],'DCE':['app nodes','app spec','search nodes','search spec'],'DB':['vcpu','ram','storage','class'],'OS / JVM':['os','vm.max_map_count','proxy'],'NET':['in','out db','lan'],'AGENTS':['runtime hosts','runtime spec','shared storage'],'PLAN':['plan','billable LOC','LOC cap','members'],'ADD-ONS':['advanced security','hunter agent','remediation agent','vortex'],'SQC NET':['outbound domains','ports','sensor cache'],'CI SCANNERS':['concurrent','spec / runner','egress']};
-const NAME={'SQS':'SonarQube Server','DCE':'Data Center cluster','DB':'Database','OS / JVM':'OS & JVM','NET':'Network','AGENTS':'Agents','PLAN':'Subscription','ADD-ONS':'Add-ons','SQC NET':'Network access','CI SCANNERS':'CI scanners'};
+const KEY={'SQS':['cpu','ram','disk','instance'],'DCE':['app nodes','app spec','search nodes','search spec'],'DB':['vcpu','ram','storage','instance'],'OS / JVM':['os','proxy'],'NET':['in','db port','lan'],'AGENTS':['runtime hosts','runtime spec','shared storage'],'PLAN':['plan','billable LOC','LOC cap','members'],'ADD-ONS':['advanced security','hunter agent','remediation agent','vortex'],'SQC NET':['outbound domains','ports','sensor cache'],'CI SCANNERS':['concurrent','spec / runner','egress']};
+const NAME={'SQS':'Server','DCE':'Data Center cluster','DB':'DB','OS / JVM':'OS & proxy','NET':'Network','AGENTS':'Agents','PLAN':'Subscription','ADD-ONS':'Add-ons','SQC NET':'Network access','CI SCANNERS':'CI scanners'};
 const gid=n=>n.startsWith('DB ')?'DB':n;
-const LB={cpu:'CPU',ram:'Memory',gpu:'GPU',os:'OS',vcpu:'vCPU',iops:'IOPS',lan:'LAN',in:'Inbound','out db':'Outbound DB','out smtp':'Outbound SMTP',db:'DB','ce workers':'CE workers','ce workers / app':'CE workers / app','es heap':'ES heap','es disk watermark':'ES disk watermark','heap web/ce/es':'Heap web / CE / ES','heap ce (4 workers)':'Heap CE (4 workers)','billable LOC':'Billable LOC','LOC cap':'LOC cap','LOC / org':'LOC / org','idp / auth0':'IdP / Auth0','github ip list':'GitHub IP list','sca egress':'SCA egress'};
+const LB={cpu:'CPU',ram:'Memory',os:'OS',vcpu:'vCPU',iops:'IOPS',lan:'LAN',in:'Inbound','db port':'DB port (outbound)',db:'DB','ce workers':'CE workers','ce workers / app':'CE workers / app','es heap':'ES heap','es disk watermark':'ES disk watermark','heap web/ce/es':'Heap web / CE / ES','heap ce (4 workers)':'Heap CE (4 workers)','billable LOC':'Billable LOC','LOC cap':'LOC cap','LOC / org':'LOC / org','idp / auth0':'IdP / Auth0','github ip list':'GitHub IP list','sca egress':'SCA egress'};
 const up=s=>LB[s]||s[0].toUpperCase()+s.slice(1);
 const OPEN=new Set();let LAST;
 function build(){
@@ -373,7 +386,7 @@ function kpis(G){
  const an=get('DCE','app nodes'),sn=get('DCE','search nodes');
  if(an)T.push(['Cluster',an[1]+' app + '+sn[1]+' search','min '+an[0]+' + '+sn[0]]);
  const dc=get('DB','vcpu'),dr=get('DB','ram'),ds=get('DB','storage');
- if(dc)T.push(['Database',dc[1]+' vCPU · '+dr[1],'min '+dc[0]+' vCPU · '+dr[0]]);
+ if(dc)T.push(['DB',dc[1]+' vCPU · '+dr[1],'min '+dc[0]+' vCPU · '+dr[0]]);
  if(ds)T.push(['Storage',ds[1].replace(' SSD',''),'min '+ds[0].replace(' SSD','')]);
  const pl=get('PLAN','plan'),bl=get('PLAN','billable LOC');
  if(pl){T.push(['Plan',pl[1],'min '+pl[0]]);T.push(['Billable LOC',bl[1],'min '+bl[0]])}
@@ -384,22 +397,23 @@ function kpis(G){
 }
 function render(){
  const R=$('#res'),keep=anchor(R);
- const{G,W}=size(S);LAST={in:S,out:G,warn:W};
+ const{G,W,N=[]}=size(S);LAST={in:S,out:G,warn:W,notes:N};
  let h=`<div class="kpis">${kpis(G)}</div>`;
  if(W.length)h+=`<div class="note"><span>!</span><ul>${W.map(w=>`<li>${w}</li>`).join('')}</ul></div>`;
- h+='<div class="cols"><span></span><span>Minimum</span><span>Recommended</span></div>';
+const chev='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
+ const cols='<div class="cols"><span></span><span>Minimum</span><span>Recommended</span></div>';
  for(const g of G.filter(x=>x.r.length)){
-  const id=gid(g.n),ks=KEY[id]||[],key=g.r.filter(r=>ks.includes(r[0])),rest=g.r.filter(r=>!ks.includes(r[0]));
-  const nm=id==='DB'?'Database · '+g.n.slice(3):NAME[id]||id;
-  h+=`<section class="sec${OPEN.has(id)?' open':''}" data-g="${id}" data-a="sec:${id}"><button class="sh"><span class="t">${nm}</span><span class="mo">${rest.length?'+'+rest.length+' details':''}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></button>`;
-  h+=`<div class="kr">${key.map(r=>row(r,id)).join('')}</div>`;
-  if(rest.length)h+=`<div class="ex"><div>${rest.map(r=>row(r,id)).join('')}</div></div>`;
-  h+='</section>';
+  const id=gid(g.n),ks=KEY[id]||[];
+  const sm=ks.map(k=>g.r.find(x=>x[0]===k)).filter(Boolean).map(x=>x[0]==='vcpu'?x[2]+' vCPU':x[2]).join(' · ');
+  h+=`<section class="sec${OPEN.has(id)?' open':''}" data-g="${id}" data-a="sec:${id}"><button class="sh"><span class="t">${NAME[id]||id}</span><span class="sum">${sm}</span>${chev}</button><div class="ex"><div>${cols}${g.r.map(x=>row(x,id)).join('')}</div></div></section>`;
+ }
+ if(N.length){
+  h+=`<section class="sec${OPEN.has('NOTES')?' open':''}" data-g="NOTES" data-a="sec:NOTES"><button class="sh"><span class="t">Notes</span><span class="sum">${N.map(x=>x[0]).join(' · ')}</span>${chev}</button><div class="ex"><div>${N.map((x,i)=>`<div class="nt" data-a="NOTES|${i}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div></section>`;
  }
  h+='<div class="ft"><span><i class="pub"></i>public docs</span><span><i class="int"></i>internal docs</span><span><i class="est"></i>estimate</span></div>';
  R.innerHTML=h;
  restore(R,keep);
- document.querySelectorAll('.sec').forEach(s=>{const id=s.dataset.g,t=()=>{s.classList.toggle('open');s.classList.contains('open')?OPEN.add(id):OPEN.delete(id);ex()};s.querySelector('.sh').onclick=t;s.querySelector('.kr').onclick=t});
+ document.querySelectorAll('.sec').forEach(s=>{const id=s.dataset.g,t=()=>{s.classList.toggle('open');s.classList.contains('open')?OPEN.add(id):OPEN.delete(id);ex()};s.querySelector('.sh').onclick=t});
  ex();
 }
 function anchor(R){
